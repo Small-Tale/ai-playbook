@@ -53,6 +53,13 @@ preserve tag-only betas, partial-release recovery, credential-isolated publishin
 curated changelog history, deployment secrets/confirmation, named staging and
 push policies, Kerf gates, and the bounded one-screen sign-off exception.
 
+## Guidance commits (HS2-49PC8Z)
+
+`hotsheet-workflow` v68 adds the safety review and separate commit instructions to
+the shared rule that Hot Sheet installs. Its body grows from 6,844 to 7,483 bytes,
+and its ceiling rises from 6,912 to 7,552. All rule bodies total 44,663 bytes
+under the existing 44,672-byte ceiling.
+
 ## Actual generation
 
 Rulesync **38.0.0** ran in isolated temporary checkouts, with `features: ["rules"]`

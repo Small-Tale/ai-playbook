@@ -178,6 +178,27 @@ class RulesTests(unittest.TestCase):
             found = sorted(name for name, body in bodies.items() if phrase in body)
             self.assertEqual(found, [owner] if owner else [], phrase)
 
+    def test_hs2_49pc8z_guidance_commit_policy(self):
+        workflow = checker.rule_body((ROOT / 'rules/hotsheet-workflow.md').read_text())
+        policy = next(line for line in workflow.splitlines() if 'HS2-49PC8Z' in line)
+        cases = {
+            'refresh and ticket boundaries': ('After setup, refresh or guidance changes',
+                                              'at ticket boundaries', 'staged, unstaged and new'),
+            'credential refusal': ('Refuse the guidance commit', 'secrets',
+                                   'without quoting sensitive values'),
+            'machine path refusal': ('machine-local paths',),
+            'local-only refusal': ('local-only files', 'settings.local.json'),
+            'clean guidance commit': ('Review the full additions before staging',
+                                      'Stage only reviewed paths by name',
+                                      'check the staged diff again', 'push per project policy'),
+            'separate from ticket work': ('dedicated guidance commit',
+                                         'Leave unrelated staged work intact'),
+        }
+        for case, requirements in cases.items():
+            with self.subTest(case=case):
+                for requirement in requirements:
+                    self.assertIn(requirement, policy)
+
     def test_hs2_js9a83_compressed_rules_preserve_lifecycle_and_retry_contracts(self):
         workflow = checker.rule_body((ROOT / 'rules/hotsheet-workflow.md').read_text())
         for contract in ('Claim before editing', 'Release whenever work stops',

@@ -11,7 +11,7 @@ does not require Rulesync, a network connection, or this checkout.
 | `hotsheet-testing-philosophy` | 8 | Risk tiers, behavioral coverage, policy tests, and verification |
 | `hotsheet-requirements-documentation` | 4 | Human requirements, concise AI summaries, and the UI conventions doc |
 | `hotsheet-visual-qa` | 2 | Real rendered inspection and evidence |
-| `hotsheet-workflow` | 67 | Hot Sheet CLI/MCP workflow, claims, phases, and confidence |
+| `hotsheet-workflow` | 68 | Hot Sheet workflow, ticket lifecycle, and safe guidance commits |
 | `project-bootstrap` | 1 | Day-one gate, skeleton, docs set, and reference parity |
 | `conventions-as-code` | 2 | Policy tests (source, CSS, instruction files) and lint/doctor suppression governance |
 | `test-operations` | 4 | Isolation, build-once, flake and quarantine policy, quiet output |
@@ -42,6 +42,11 @@ policies (`push-per-ticket` or `push-per-batch`) in its instructions. The Hot Sh
 workflow defers to that declaration.
 This repository declares `push-per-ticket` in `.hotsheet2/settings.json`; Hot Sheet setup
 and refresh render it into the push-policy block of `AGENTS.md` and the skill files.
+
+HS2-49PC8Z adds a dedicated commit for reviewed agent guidance changes. Review staged,
+unstaged and new agent files after setup or refresh and at ticket boundaries. A secret,
+machine-local path or local-only file blocks the guidance commit. Keep the staged
+guidance separate from ticket work and follow the project's push policy.
 
 Each topic has one owning rule, so a generated `AGENTS.md` never states it twice
 (HS2-8S1KZG). Testing lives in `hotsheet-testing-philosophy` and requirements docs in
