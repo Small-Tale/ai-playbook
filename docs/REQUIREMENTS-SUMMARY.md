@@ -15,5 +15,6 @@
 | Versioned source provenance and immutable consumer pins | Shipped | Manifest baseline, body hashes, documented release policy |
 | Offline Hot Sheet setup from pinned snapshots | Shipped in Hot Sheet 2 | HS2-R5V3AZ; `guidance/ai-playbook.lock.json` and exact-source drift checks |
 | Rulesync opt-in workflow and writer ownership | Shipped in Hot Sheet 2 | HS2-QS38E1; [validated consumer guide](https://github.com/Small-Tale/hotsheet2/blob/main/guidance/rulesync/README.md), real CLI acceptance, and explicit ownership |
+| Editable Sketch flow generation and readback of in-place edits | Shipped | `sketch-app-flows` and `sketch-review-edits` v1 (AIP-TJDQ4Y). Review uses a preserved native baseline and read-only structure and render comparison. |
 
 The [README](../README.md) is the source requirement and contributor contract.

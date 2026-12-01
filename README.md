@@ -122,6 +122,8 @@ a published body and leaving a locally edited one alone. Rulesync is not involve
 | `security-review` | 1 | Attack surface re-derived from code, per-surface checks, advisory research, dated report, remediation tickets |
 | `feature-health` | 1 | Does-it-actually-work snapshot per feature from coverage, history, backlog, and real use; rewrites the health document |
 | `prep-major-release` | 1 | Before a major: READMEs against manifests and exports, cross-package contracts, demo-capture retake list |
+| `sketch-app-flows` | 1 | Generate editable Sketch walkthroughs from app flows and design libraries, with a preserved review baseline |
+| `sketch-review-edits` | 1 | Read back Sketch edits and comments, compare revisions, and identify stale prototype hit areas |
 
 Skills take the project's own `AGENTS.md`, manifests, CI workflows, and synthesis documents
 as the authority for surfaces, commands, and thresholds; they carry recipes and report

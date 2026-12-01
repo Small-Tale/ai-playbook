@@ -85,6 +85,34 @@
         "release",
         "documentation"
       ]
+    },
+    {
+      "name": "sketch-app-flows",
+      "path": "skills/sketch-app-flows/SKILL.md",
+      "version": 1,
+      "sha256": "8bbe6e60106b07d73e0e3eff37f92328f59ea00e540b2cfbd60968edebe3f52b",
+      "tags": [
+        "general",
+        "ui",
+        "sketch"
+      ]
+    },
+    {
+      "name": "sketch-review-edits",
+      "path": "skills/sketch-review-edits/SKILL.md",
+      "version": 1,
+      "sha256": "90935faf9fe154561e35798200236004a7cdd0b0aa3bf3d1f0f5b15650511d08",
+      "tags": [
+        "general",
+        "ui",
+        "sketch"
+      ],
+      "files": [
+        {
+          "path": "scripts/compare.py",
+          "sha256": "e5764062f24f7121d5d3e1da5e30d7a971cae54b6dd49a5b75d0546920a69d42"
+        }
+      ]
     }
   ]
 }
