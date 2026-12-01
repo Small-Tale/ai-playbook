@@ -199,6 +199,30 @@ class RulesTests(unittest.TestCase):
                 for requirement in requirements:
                     self.assertIn(requirement, policy)
 
+    def test_hs2_5bnwvn_provisional_dependents_keep_their_gates(self):
+        workflow = checker.rule_body((ROOT / 'rules/hotsheet-workflow.md').read_text())
+        start = workflow.index('- **Provisional dependents (opt-in) (HS2-5BNWVN).**')
+        self.assertLess(workflow.index('Final remote CI exception'), start)
+        self.assertLess(start, workflow.index('Use the full-suite CI run as the shared batch gate'))
+        policy = workflow[start:].splitlines()[0]
+        for requirement in ('committed speculation policy', '`final_testing` prerequisite',
+                            '`CI gate commit` reachable from the shipping branch',
+                            'pending covering gate', 'Record both',
+                            'its own ticket and integration gates', 'Complete only after base confirmation',
+                            'mark it at risk and repair the prerequisite first', 'rebasing onto the fix',
+                            'next covering run', 'explicitly reopen it', 'Keep the record',
+                            'gate events without polling'):
+            with self.subTest(requirement=requirement):
+                self.assertIn(requirement, policy)
+
+    def test_hs2_5bnwvn_keeps_activity_and_shared_staging_guards(self):
+        workflow = checker.rule_body((ROOT / 'rules/hotsheet-workflow.md').read_text())
+        phases = next(line for line in workflow.splitlines() if 'Record phases immediately' in line)
+        self.assertIn('Phases record progress. Only a live claim signals activity.', phases)
+        integration = next(line for line in workflow.splitlines() if 'Integrate side-branch' in line)
+        self.assertIn('Stage only your own named paths in shared checkouts.', integration)
+        self.assertIn('Inspect the staged diff.', integration)
+
     def test_hs2_js9a83_compressed_rules_preserve_lifecycle_and_retry_contracts(self):
         workflow = checker.rule_body((ROOT / 'rules/hotsheet-workflow.md').read_text())
         for contract in ('Claim before editing', 'Release whenever work stops',
