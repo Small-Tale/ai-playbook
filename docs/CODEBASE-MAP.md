@@ -7,6 +7,7 @@
 - `skills/`: tool-neutral skills, one `skills/<name>/SKILL.md` each (plus helper files when a
   skill needs them), in the layout Hot Sheet 2's guidance picker scans and installs into each
   tool's skill directory (HS2-XGWQZ9).
+- `skills/sketch-review-edits/scripts/compare.py`: read-only comparison of saved Sketch page and layer structure.
 - `skills-manifest.json`: skill names, versions, `SKILL.md` hashes, `tags`, optional `owner`,
   and helper files with their hashes. Hot Sheet 2 does not read it; it is this repository's
   version record, like the section versions for rules.
