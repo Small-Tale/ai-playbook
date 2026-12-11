@@ -4,11 +4,11 @@ targets: ["*"]
 description: "Follow the Kerf UI consumer house grammar for chrome, actions, lists, input, latency, responsive layout, and roles; deviate only on record"
 ---
 
-<!-- hotsheet:begin section=kerf-ui-interaction-defaults v=2 -->
+<!-- hotsheet:begin section=kerf-ui-interaction-defaults v=3 -->
 
 ## Kerf UI Interaction Defaults
 
-Kerf owns the binding consumer house grammar at `node_modules/@kerfjs/ui/docs/interaction-conventions.md` (from `@kerfjs/ui@5.0.0-beta.118`, relative to the installing package). Unrecorded departures are defects, whoever requested them.
+Kerf owns the binding consumer house grammar at `node_modules/@kerfjs/ui/docs/interaction-conventions.md` in the installing package. Unrecorded departures are defects, whoever requested them.
 
 - After `kerf-ui-usage` retrieval, read the installed grammar before planning screens/toolbars/lists/dialogs/editors. It governs chrome/hierarchy, actions/feedback/dialogs, selection, editing/autosave/continuity, latency, responsive/platform/roles and composition review. Name applicable sections in preliminary thoughts; carry their nouns into region plans/tests.
 - UI conventions docs link the installed path and keep only local decisions/deviations. Retire copied grammar, philosophy sections, rejection lists and lesson tables in favor of the pointer.

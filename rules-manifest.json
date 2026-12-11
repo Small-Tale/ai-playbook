@@ -269,8 +269,8 @@
     {
       "name": "kerf-ui-interaction-defaults",
       "path": "rules/kerf-ui-interaction-defaults.md",
-      "version": 2,
-      "sha256": "a8fb0969469f3223badcc46ba760a0a7f66d6421bab73b4da592a40c9b21c211",
+      "version": 3,
+      "sha256": "bd26cb40ce1620679710082fe5331bc46c86f9a6bf4d57494ce16253edd6eff9",
       "owner": "kerf-ui",
       "tags": [
         "kerf-ui",

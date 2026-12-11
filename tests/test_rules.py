@@ -140,6 +140,14 @@ class RulesTests(unittest.TestCase):
         """HS2-9NE1WE: the unit-test gate must leave the clone clean."""
         self.assertIn('__pycache__/', (ROOT / '.gitignore').read_text().splitlines())
 
+    def test_aip_bawywp_kerf_grammar_follows_the_installed_package(self):
+        grammar = 'node_modules/@kerfjs/ui/docs/interaction-conventions.md'
+        for relative_path in ('rules/kerf-ui-interaction-defaults.md', 'README.md'):
+            with self.subTest(path=relative_path):
+                source = (ROOT / relative_path).read_text()
+                self.assertIn(grammar, source)
+                self.assertNotIn('@kerfjs/ui@', source)
+
     def test_each_topic_has_one_owning_rule(self):
         """HS2-8S1KZG: a generated AGENTS.md states each topic once, in its owning rule."""
         bodies = {path.stem: checker.rule_body(path.read_text())

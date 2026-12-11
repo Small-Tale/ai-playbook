@@ -25,7 +25,7 @@ does not require Rulesync, a network connection, or this checkout.
 | `kerf-ui-usage` | 3 | Kerf guidance retrieval order, gates, Web Awesome policy, component gaps |
 | `kerf-ui-upgrades` | 1 | Lockstep Kerf package upgrades |
 | `kerf-ui-catalog-demos` | 2 | Catalog demos are the production components, exercised for real |
-| `kerf-ui-interaction-defaults` | 2 | Pointer to Kerf's consumer house grammar; deviations only on record |
+| `kerf-ui-interaction-defaults` | 3 | Pointer to Kerf's consumer house grammar; deviations only on record |
 | `git-commit-and-push` | 3 | Commit shape, staging by path, history safety, declared push policy |
 | `release-scripts` | 2 | One resumable release command that tags; CI publishes from the tag |
 | `gitgist-release-notes` | 2 | gitgist for release notes and commit drafts, configured once |
@@ -33,9 +33,9 @@ does not require Rulesync, a network connection, or this checkout.
 
 Rules are opinionated by design; a project that adopts one deviates only at the project
 level for a compelling or necessary reason, recorded in its own conventions document.
-`kerf-ui-interaction-defaults` points at Kerf's own consumer house grammar
-(`node_modules/@kerfjs/ui/docs/interaction-conventions.md`, from `@kerfjs/ui@5.0.0-beta.118`)
-rather than restating it; Kerf owns that document and its design philosophy.
+`kerf-ui-interaction-defaults` points at the installed Kerf consumer house grammar at
+`node_modules/@kerfjs/ui/docs/interaction-conventions.md`. Kerf owns the
+document and its design philosophy.
 
 `git-commit-and-push` requires each adopting project to declare one of two named push
 policies (`push-per-ticket` or `push-per-batch`) in its instructions. The Hot Sheet
