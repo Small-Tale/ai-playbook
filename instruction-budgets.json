@@ -1,11 +1,11 @@
 {
-  "total": 44672,
+  "total": 45184,
   "rules": {
     "hotsheet-ticket-driven-work": 1536,
     "hotsheet-testing-philosophy": 2560,
     "hotsheet-requirements-documentation": 1792,
     "hotsheet-visual-qa": 1408,
-    "hotsheet-workflow": 7552,
+    "hotsheet-workflow": 7936,
     "project-bootstrap": 2176,
     "conventions-as-code": 1920,
     "test-operations": 1280,

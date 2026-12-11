@@ -63,8 +63,8 @@
     {
       "name": "hotsheet-workflow",
       "path": "rules/hotsheet-workflow.md",
-      "version": 69,
-      "sha256": "8ef0742f50867d35c067243264bf5444a15131b3afb4ca98667af48d53bb8621",
+      "version": 70,
+      "sha256": "de50adc0e19e09b396b4d57b509aeaefe4d9a7162dbeb5ce1cd51cd273d5a779",
       "owner": "hotsheet",
       "tags": [
         "hotsheet",

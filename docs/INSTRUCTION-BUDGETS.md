@@ -116,6 +116,13 @@ The installed `hotsheet` skill supplies queue command recipes; condensed root ru
 retain lifecycle, required gates, completion, confidence and push-policy precedence.
 No new local-only reference is required to obey a rule.
 
+## Local testing when CI is unavailable (AIP-PHFRK2)
+
+`hotsheet-workflow` v70 grows from 7,485 to 7,898 bytes to define the offline
+verification path and scope the existing CI gates to available CI. The workflow
+ceiling rises from 7,552 to 7,936 bytes. Total rule bodies measure
+45,033 bytes against a 45,184-byte ceiling.
+
 ## Verification record
 
 - Unit: body ceilings/total/selection failures and Unicode byte counts;

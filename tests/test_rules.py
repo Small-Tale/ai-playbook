@@ -164,6 +164,7 @@ class RulesTests(unittest.TestCase):
             'Coverage is a floor': None,
             'transition-matrix': None,
             'Final remote CI exception': 'hotsheet-workflow',
+            'Local testing when CI is unavailable': 'hotsheet-workflow',
             'Use the full-suite CI run as the shared batch gate': 'hotsheet-workflow',
             'Commit a finished, verified ticket before starting the next one': None,
             # HS2-R7G5KB
@@ -206,6 +207,25 @@ class RulesTests(unittest.TestCase):
             with self.subTest(case=case):
                 for requirement in requirements:
                     self.assertIn(requirement, policy)
+
+    def test_aip_phfrk2_ci_unavailable_uses_local_platform_only(self):
+        workflow = checker.rule_body((ROOT / 'rules/hotsheet-workflow.md').read_text())
+        lines = workflow.splitlines()
+        policy = next(line for line in lines if 'Local testing when CI is unavailable' in line)
+        for requirement in ('CI is unconfigured, disabled, or inaccessible',
+                            "automatically run affected checks only on the "
+                            "current machine's OS and architecture",
+                            'Skip CI and non-local platforms',
+                            'Record the reason, tested platform, results and skipped coverage',
+                            'Complete after passing local gates and verifying '
+                            'integration and the required push',
+                            'Pending or failed CI follows normal CI rules'):
+            with self.subTest(requirement=requirement):
+                self.assertIn(requirement, policy)
+        for heading in ('Final remote CI exception', 'Use the full-suite CI run as the shared batch gate'):
+            with self.subTest(heading=heading):
+                guidance = next(line for line in lines if heading in line)
+                self.assertIn('when ci is available', guidance.lower())
 
     def test_hs2_5bnwvn_provisional_dependents_keep_their_gates(self):
         workflow = checker.rule_body((ROOT / 'rules/hotsheet-workflow.md').read_text())

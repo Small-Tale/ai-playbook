@@ -11,7 +11,7 @@ does not require Rulesync, a network connection, or this checkout.
 | `hotsheet-testing-philosophy` | 8 | Risk tiers, behavioral coverage, policy tests, and verification |
 | `hotsheet-requirements-documentation` | 4 | Human requirements, concise AI summaries, and the UI conventions doc |
 | `hotsheet-visual-qa` | 2 | Real rendered inspection and evidence |
-| `hotsheet-workflow` | 69 | Hot Sheet workflow, ticket lifecycle, safe guidance commits, and provisional dependents |
+| `hotsheet-workflow` | 70 | Ticket lifecycle, CI gates, automatic local testing fallback, and safe guidance commits |
 | `project-bootstrap` | 1 | Day-one gate, skeleton, docs set, and reference parity |
 | `conventions-as-code` | 2 | Policy tests (source, CSS, instruction files) and lint/doctor suppression governance |
 | `test-operations` | 4 | Isolation, build-once, flake and quarantine policy, quiet output |
@@ -54,9 +54,10 @@ Each topic has one owning rule, so a generated `AGENTS.md` never states it twice
 five default sections, so the workflow rule no longer carries its own `## Testing` or
 `## Requirements & docs` block, and a project that selects the workflow should select
 them too. The workflow keeps `## Commit hygiene` (one commit per ticket, the final remote
-CI exception, the shared batch gate) because `git-commit-and-push` is opt-in; that rule
-defers to it and adds only commit shape and the push policy. `test-operations` likewise
-defers quiet output and rebuilt-instance realism to `hotsheet-testing-philosophy`, and
+CI exception, the shared batch gate, and the automatic local testing fallback).
+The opt-in `git-commit-and-push` rule defers to it and adds commit shape and push policy.
+`test-operations` defers quiet output and rebuilt-instance realism to
+`hotsheet-testing-philosophy`, and
 `hotsheet-ticket-driven-work` leaves commit slugs to the workflow and after-images to
 `hotsheet-visual-qa` (HS2-R7G5KB). Since HS2-B39GQ9 it also leaves ticket creation, claims,
 follow-ups, the feedback rule, and the completion checklist to the workflow and keeps only
