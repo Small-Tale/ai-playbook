@@ -47,8 +47,8 @@
     {
       "name": "ui-ux-review",
       "path": "skills/ui-ux-review/SKILL.md",
-      "version": 1,
-      "sha256": "a6e422c0a1c79377a531a865e51d67e9326b3fe8534450a61ca9fe44bd603d14",
+      "version": 2,
+      "sha256": "72e5224aaf9f7b25a536e19e95e9fb53aa24db541327147f333c763ec098d305",
       "tags": [
         "general",
         "ui"
