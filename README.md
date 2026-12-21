@@ -124,7 +124,7 @@ a published body and leaving a locally edited one alone. Rulesync is not involve
 | `check-code-hygiene` | 1 | Standardization, readability, maintenance complexity, defensive coding, shell scripts; prioritized, ticketed findings |
 | `check-requirements-against-code` | 1 | Requirements versus every surface; synchronize the codebase map, requirements summary, and coverage record in place |
 | `technical-changelog` | 1 | Diff-grounded one-page release changelog with measured numbers; every claim verified against the base tree |
-| `ui-ux-review` | 1 | Principal-Designer review of one screen or flow against the project's design intent, with captures, a second opinion, and tickets |
+| `ui-ux-review` | 2 | Principal-Designer review of one screen or flow against the project's design intent, with captures, a second opinion, and tickets |
 | `security-review` | 1 | Attack surface re-derived from code, per-surface checks, advisory research, dated report, remediation tickets |
 | `feature-health` | 1 | Does-it-actually-work snapshot per feature from coverage, history, backlog, and real use; rewrites the health document |
 | `prep-major-release` | 1 | Before a major: READMEs against manifests and exports, cross-package contracts, demo-capture retake list |
