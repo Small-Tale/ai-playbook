@@ -123,6 +123,12 @@ verification path and scope the existing CI gates to available CI. The workflow
 ceiling rises from 7,552 to 7,936 bytes. Total rule bodies measure
 45,033 bytes against a 45,184-byte ceiling.
 
+## Self-contained feedback requests (HS2-CXN6NN)
+
+`hotsheet-ticket-driven-work` v10 measures 1,535 bytes against its existing
+1,536-byte ceiling. Total rule bodies measure 45,113 bytes against the unchanged
+45,184-byte ceiling. Consumer fit still requires a generated-file measurement.
+
 ## Verification record
 
 - Unit: body ceilings/total/selection failures and Unicode byte counts;

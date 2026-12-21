@@ -6,8 +6,8 @@
     {
       "name": "hotsheet-ticket-driven-work",
       "path": "rules/hotsheet-ticket-driven-work.md",
-      "version": 9,
-      "sha256": "3b5ad2e55f7d23a436e238d38d93761bc65c901a885dcbb1d9ce651fe4ff399c",
+      "version": 10,
+      "sha256": "cf4eb4cfc0c43c2bdffe93785a9d4a6160c394c910a22424452024f673797d85",
       "owner": "hotsheet",
       "tags": [
         "hotsheet",
