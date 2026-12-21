@@ -148,6 +148,18 @@ class RulesTests(unittest.TestCase):
                 self.assertIn(grammar, source)
                 self.assertNotIn('@kerfjs/ui@', source)
 
+    def test_hs2_cxn6nn_feedback_requests_are_self_contained(self):
+        body = checker.rule_body((ROOT / 'rules/hotsheet-ticket-driven-work.md').read_text())
+        feedback = next(line for line in body.splitlines() if '`feedback_needed`' in line)
+        for requirement in ('Check open tickets and code before feedback',
+                            'Use `feedback_needed` for maintainer `CHOICE`',
+                            'Restate every `CHOICE N: <question>` with all options listed',
+                            'Never cite note IDs/ULIDs',
+                            'Status, release waits and sandbox blockers use regular notes',
+                            'captures and `CHOICE` options for visual tradeoffs'):
+            with self.subTest(requirement=requirement):
+                self.assertIn(requirement, feedback)
+
     def test_each_topic_has_one_owning_rule(self):
         """HS2-8S1KZG: a generated AGENTS.md states each topic once, in its owning rule."""
         bodies = {path.stem: checker.rule_body(path.read_text())

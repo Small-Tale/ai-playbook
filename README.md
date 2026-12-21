@@ -7,7 +7,7 @@ does not require Rulesync, a network connection, or this checkout.
 
 | Selectable name | Section version | Purpose |
 | --- | --- | --- |
-| `hotsheet-ticket-driven-work` | 9 | Ticket lifecycle, follow-ups, scope fidelity, evidence, and note hygiene |
+| `hotsheet-ticket-driven-work` | 10 | Ticket lifecycle, follow-ups, scope fidelity, evidence, and note hygiene |
 | `hotsheet-testing-philosophy` | 8 | Risk tiers, behavioral coverage, policy tests, and verification |
 | `hotsheet-requirements-documentation` | 4 | Human requirements, concise AI summaries, and the UI conventions doc |
 | `hotsheet-visual-qa` | 2 | Real rendered inspection and evidence |
@@ -60,9 +60,9 @@ The opt-in `git-commit-and-push` rule defers to it and adds commit shape and pus
 `hotsheet-testing-philosophy`, and
 `hotsheet-ticket-driven-work` leaves commit slugs to the workflow and after-images to
 `hotsheet-visual-qa` (HS2-R7G5KB). Since HS2-B39GQ9 it also leaves ticket creation, claims,
-follow-ups, the feedback rule, and the completion checklist to the workflow and keeps only
-what the workflow does not say; `ui-evaluation` builds on `hotsheet-visual-qa` instead of
-restating its evidence and defect rules. A policy test in
+follow-ups, feedback gating, and the completion checklist to the workflow. It owns the
+self-contained feedback request format (HS2-CXN6NN). `ui-evaluation` builds on
+`hotsheet-visual-qa` instead of restating its evidence and defect rules. A policy test in
 `tests/test_rules.py` fails when one of these topics gains a second owner.
 
 Instruction budgets and measured consumer sizes are recorded in
